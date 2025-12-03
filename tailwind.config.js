@@ -7,7 +7,54 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Clean neutral palette
+        // SHADCN Neutral (Zinc)
+        background: '#ffffff',
+        foreground: '#09090b',
+        card: '#ffffff',
+        'card-foreground': '#09090b',
+        popover: '#ffffff',
+        'popover-foreground': '#09090b',
+        muted: '#f4f4f5',
+        'muted-foreground': '#71717a',
+        border: '#e4e4e7',
+        input: '#e4e4e7',
+        
+        // SHADCN Red Primary
+        primary: {
+          DEFAULT: '#dc2626',
+          foreground: '#fef2f2',
+          50: '#fef2f2',
+          100: '#fee2e2',
+          200: '#fecaca',
+          300: '#fca5a5',
+          400: '#f87171',
+          500: '#ef4444',
+          600: '#dc2626',
+          700: '#b91c1c',
+          800: '#991b1b',
+          900: '#7f1d1d',
+          950: '#450a0a',
+        },
+        
+        // Secondary (Zinc)
+        secondary: {
+          DEFAULT: '#f4f4f5',
+          foreground: '#18181b',
+        },
+        
+        // Destructive
+        destructive: {
+          DEFAULT: '#ef4444',
+          foreground: '#fef2f2',
+        },
+        
+        // Accent
+        accent: {
+          DEFAULT: '#f4f4f5',
+          foreground: '#18181b',
+        },
+        
+        // Surface (clean grays)
         surface: {
           50: '#fafafa',
           100: '#f4f4f5',
@@ -21,40 +68,33 @@ export default {
           900: '#18181b',
           950: '#09090b',
         },
-        // Subtle accent
-        accent: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-        },
-        // Risk indicators - more muted
+        
+        // Risk indicators
         risk: {
-          1: '#6ee7b7', // Soft mint
-          2: '#a3e635', // Soft lime  
-          3: '#fbbf24', // Soft amber
-          4: '#fb923c', // Soft orange
-          5: '#f87171', // Soft red
+          1: '#22c55e', // Green - Safe
+          2: '#84cc16', // Lime - Low
+          3: '#eab308', // Yellow - Medium
+          4: '#f97316', // Orange - High
+          5: '#ef4444', // Red - Extreme
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       fontSize: {
         '2xs': ['0.625rem', { lineHeight: '0.875rem' }],
       },
       borderRadius: {
-        '4xl': '2rem',
+        lg: '0.5rem',
+        md: '0.375rem',
+        sm: '0.25rem',
+        xl: '0.75rem',
+        '2xl': '1rem',
+        '3xl': '1.5rem',
       },
       boxShadow: {
-        'soft': '0 2px 8px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06)',
-        'medium': '0 4px 12px -4px rgba(0, 0, 0, 0.15)',
+        'soft': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        'medium': '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',

@@ -4,11 +4,11 @@
 
 @layer base {
   * {
-    @apply border-surface-200;
+    @apply border-border;
   }
   
   body {
-    @apply antialiased bg-surface-50 text-surface-800;
+    @apply antialiased bg-background text-foreground;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
@@ -32,72 +32,106 @@
 }
 
 @layer components {
+  /* SHADCN-style Button */
   .btn {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium 
-           rounded-xl transition-all duration-150 active:scale-[0.98];
+           rounded-lg transition-colors duration-150 
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply btn bg-surface-900 text-white hover:bg-surface-800;
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 shadow-sm;
   }
 
   .btn-secondary {
-    @apply btn bg-surface-100 text-surface-700 hover:bg-surface-200 border border-surface-200;
+    @apply btn bg-secondary text-secondary-foreground hover:bg-surface-200 border border-input;
   }
 
   .btn-ghost {
-    @apply btn bg-transparent text-surface-600 hover:bg-surface-100;
+    @apply btn bg-transparent hover:bg-accent hover:text-accent-foreground;
   }
 
+  .btn-destructive {
+    @apply btn bg-destructive text-destructive-foreground hover:bg-red-600;
+  }
+
+  /* SHADCN-style Input */
   .input {
-    @apply w-full px-4 py-2.5 bg-white border border-surface-200 rounded-xl text-sm
-           text-surface-800 placeholder:text-surface-400 
-           focus:outline-none focus:ring-2 focus:ring-surface-900/10 focus:border-surface-300
-           transition-all duration-150;
+    @apply w-full h-10 px-3 py-2 bg-background border border-input rounded-lg text-sm
+           text-foreground placeholder:text-muted-foreground 
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2
+           disabled:cursor-not-allowed disabled:opacity-50
+           transition-colors duration-150;
   }
 
+  /* SHADCN-style Card */
   .card {
-    @apply bg-white border border-surface-200 rounded-xl transition-all duration-150;
+    @apply bg-card text-card-foreground border border-border rounded-xl shadow-soft;
   }
 
   .card-interactive {
-    @apply hover:border-surface-300 hover:shadow-soft cursor-pointer;
+    @apply hover:shadow-medium hover:border-surface-300 cursor-pointer transition-all duration-150;
   }
 
-  /* Risk level dots */
-  .risk-dot {
-    @apply w-2 h-2 rounded-full;
-  }
+  /* Risk level indicators */
+  .risk-1 { background-color: #22c55e; }
+  .risk-2 { background-color: #84cc16; }
+  .risk-3 { background-color: #eab308; }
+  .risk-4 { background-color: #f97316; }
+  .risk-5 { background-color: #ef4444; }
 
-  .risk-1 { background-color: #6ee7b7; }
-  .risk-2 { background-color: #a3e635; }
-  .risk-3 { background-color: #fbbf24; }
-  .risk-4 { background-color: #fb923c; }
-  .risk-5 { background-color: #f87171; }
+  /* Risk level backgrounds */
+  .bg-risk-1 { background-color: #22c55e; }
+  .bg-risk-2 { background-color: #84cc16; }
+  .bg-risk-3 { background-color: #eab308; }
+  .bg-risk-4 { background-color: #f97316; }
+  .bg-risk-5 { background-color: #ef4444; }
+
+  /* Risk level text colors */
+  .text-risk-1 { color: #16a34a; }
+  .text-risk-2 { color: #65a30d; }
+  .text-risk-3 { color: #ca8a04; }
+  .text-risk-4 { color: #ea580c; }
+  .text-risk-5 { color: #dc2626; }
+
+  /* Risk level border colors */
+  .border-risk-1 { border-color: #22c55e; }
+  .border-risk-2 { border-color: #84cc16; }
+  .border-risk-3 { border-color: #eab308; }
+  .border-risk-4 { border-color: #f97316; }
+  .border-risk-5 { border-color: #ef4444; }
+
+  /* Risk level light backgrounds */
+  .bg-risk-1-light { background-color: #f0fdf4; }
+  .bg-risk-2-light { background-color: #f7fee7; }
+  .bg-risk-3-light { background-color: #fefce8; }
+  .bg-risk-4-light { background-color: #fff7ed; }
+  .bg-risk-5-light { background-color: #fef2f2; }
 }
 
-/* Leaflet customization - clean light style */
+/* Leaflet customization - clean SHADCN style */
 .leaflet-container {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #fafafa;
 }
 
 .leaflet-control-zoom {
   border: none !important;
-  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.1) !important;
-  border-radius: 12px !important;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1) !important;
+  border-radius: 8px !important;
   overflow: hidden;
 }
 
 .leaflet-control-zoom a {
   background: white !important;
-  color: #3f3f46 !important;
+  color: #18181b !important;
   border: none !important;
   border-bottom: 1px solid #e4e4e7 !important;
-  width: 36px !important;
-  height: 36px !important;
-  line-height: 36px !important;
-  font-size: 16px !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 14px !important;
   font-weight: 500 !important;
 }
 
@@ -107,7 +141,7 @@
 
 .leaflet-control-zoom a:hover {
   background: #f4f4f5 !important;
-  color: #18181b !important;
+  color: #09090b !important;
 }
 
 .leaflet-control-attribution {
@@ -115,25 +149,26 @@
   color: #71717a !important;
   font-size: 10px !important;
   padding: 4px 8px !important;
-  border-radius: 8px 0 0 0;
+  border-radius: 6px 0 0 0;
 }
 
 .leaflet-control-attribution a {
-  color: #3f3f46 !important;
+  color: #dc2626 !important;
 }
 
-/* Custom popup - clean style */
+/* Custom popup - SHADCN style */
 .leaflet-popup-content-wrapper {
   background: white !important;
-  color: #18181b !important;
-  border-radius: 16px !important;
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.15) !important;
+  color: #09090b !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
   padding: 0 !important;
   border: 1px solid #e4e4e7;
 }
 
 .leaflet-popup-content {
   margin: 0 !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 .leaflet-popup-tip {
@@ -143,7 +178,7 @@
 }
 
 .leaflet-popup-close-button {
-  color: #a1a1aa !important;
+  color: #71717a !important;
   font-size: 18px !important;
   padding: 8px 10px 0 0 !important;
   width: 24px !important;
@@ -151,7 +186,7 @@
 }
 
 .leaflet-popup-close-button:hover {
-  color: #3f3f46 !important;
+  color: #18181b !important;
   background: transparent !important;
 }
 

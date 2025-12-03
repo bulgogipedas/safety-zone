@@ -75,6 +75,7 @@ const applyFilters = () => {
     const query = state.searchQuery.toLowerCase();
     filtered = filtered.filter(report =>
       report.location.toLowerCase().includes(query) ||
+      (report.address && report.address.toLowerCase().includes(query)) ||
       report.testimony.toLowerCase().includes(query)
     );
   }
@@ -144,4 +145,5 @@ export const useReportStore = () => ({
 });
 
 export default useReportStore;
+
 
